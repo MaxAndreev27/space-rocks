@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="space-rocks.png" width="800" alt="Space Rocks gameplay">
+</p>
+
 # Space Rocks
 
 A small 2D asteroid arcade game made with Godot 4.8.
