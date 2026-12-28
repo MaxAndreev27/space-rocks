@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqyek"]
 size = Vector2(24, 4)
 
-[node name="EnemyBullet" type="Area2D" unique_id=82540710]
+[node name="EnemyBullet" type="Area2D" unique_id=82540710 groups=["projectiles"]]
 script = ExtResource("1_1fmou")
 
 [node name="Sprite2d" type="Sprite2D" parent="." unique_id=1638859639]

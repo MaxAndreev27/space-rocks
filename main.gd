@@ -3,6 +3,8 @@ extends Node
 @export var rock_scene : PackedScene
 @export var enemy_scene: PackedScene
 
+const MAX_ROCKS_PER_LEVEL = 5
+
 var screensize = Vector2.ZERO
 var level = 0
 var score = 0
@@ -50,7 +52,11 @@ func _on_rock_exploded(size, radius, pos, vel):
 		spawn_rock(size - 1, newpos, newvel)
 
 func new_game():
+	playing = false
+	$EnemyTimer.stop()
 	get_tree().call_group("rocks", "queue_free")
+	get_tree().call_group("enemies", "queue_free")
+	get_tree().call_group("projectiles", "queue_free")
 	level = 0
 	score = 0
 	$HUD.update_score(score)
@@ -65,7 +71,7 @@ func new_level():
 	$EnemyTimer.start(randf_range(5, 10))
 	level += 1
 	$HUD.show_message("Wave %s" % level)
-	for i in level:
+	for i in min(level, MAX_ROCKS_PER_LEVEL):
 		spawn_rock(3)
 
 func _process(delta):
@@ -76,11 +82,16 @@ func _process(delta):
 
 func game_over():
 	playing = false
+	$EnemyTimer.stop()
+	get_tree().call_group("enemies", "queue_free")
+	get_tree().call_group("projectiles", "queue_free")
 	$HUD.game_over()
 	$Music.stop()
 
 
 func _on_enemy_timer_timeout():
+	if not playing:
+		return
 	var e = enemy_scene.instantiate()
 	add_child(e)
 	e.target = $Player

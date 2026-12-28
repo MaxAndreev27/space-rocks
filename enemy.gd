@@ -55,7 +55,7 @@ func explode():
 
 func _on_gun_cooldown_timeout():
 #	shoot()
-	shoot_pulse(3, 0.15)
+	shoot_pulse(2, 0.15)
 
 
 func _on_body_entered(body):
