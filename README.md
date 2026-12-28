@@ -2,8 +2,6 @@
 
 A small 2D asteroid arcade game made with Godot 4.8.
 
-**Русский:** [перейти к описанию на русском](#space-rocks---на-русском)
-
 ## Gameplay
 
 Pilot a ship, destroy asteroids, survive increasingly large waves, and watch out for enemy saucers. Asteroids split into smaller rocks when hit. The ship has a regenerating shield and three lives.
@@ -30,24 +28,3 @@ Bug reports, ideas, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIB
 ## Credits and licensing
 
 The project's original code is provided under the [MIT License](LICENSE). Third-party artwork, fonts, and audio may have separate terms; see [`assets/attributions.txt`](assets/attributions.txt) and the relevant asset sources.
-
-## Space Rocks - на русском
-
-Небольшая 2D-аркада на Godot 4.8 в духе Asteroids. Управляйте кораблём, уничтожайте астероиды, переживайте волны и остерегайтесь летающих тарелок. Астероиды распадаются на более мелкие, а у корабля есть восстанавливающийся щит и три жизни.
-
-### Управление
-
-| Действие | Клавиши |
-| --- | --- |
-| Поворот влево / вправо | A / D или стрелки влево / вправо |
-| Ускорение | W или стрелка вверх |
-| Стрельба | Пробел |
-| Пауза / продолжить | P |
-
-### Запуск
-
-Установите Godot 4.8, откройте `project.godot` и нажмите **F5** для запуска проекта.
-
-### Участие и лицензия
-
-Предложения и исправления приветствуются. Инструкции для участников находятся в [CONTRIBUTING.md](CONTRIBUTING.md). Исходный код распространяется по [лицензии MIT](LICENSE); условия для сторонних ресурсов могут отличаться — см. [`assets/attributions.txt`](assets/attributions.txt).
