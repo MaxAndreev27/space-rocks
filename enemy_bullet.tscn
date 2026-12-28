@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c5tgfx0bygdtn"]
+
+[ext_resource type="Script" uid="uid://yv0ax78i804f" path="res://enemy_bullet.gd" id="1_1fmou"]
+[ext_resource type="Texture2D" uid="uid://b07avsqptu20f" path="res://assets/laser.png" id="2_4vppk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqyek"]
+size = Vector2(24, 4)
+
+[node name="EnemyBullet" type="Area2D" unique_id=82540710]
+script = ExtResource("1_1fmou")
+
+[node name="Sprite2d" type="Sprite2D" parent="." unique_id=1638859639]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_4vppk")
+
+[node name="CollisionShape2d" type="CollisionShape2D" parent="." unique_id=156708236]
+shape = SubResource("RectangleShape2D_hqyek")
+
+[node name="VisibleOnScreenNotifier2d" type="VisibleOnScreenNotifier2D" parent="." unique_id=863688260]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2d" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
