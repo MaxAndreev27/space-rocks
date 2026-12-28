@@ -34,7 +34,7 @@ func shoot():
 func shoot_pulse(n, delay):
 	for i in n:
 		shoot()
-		await get_tree().create_timer(delay).timeout
+		await get_tree().create_timer(delay, false).timeout
 
 func take_damage(amount):
 	health -= amount

@@ -42,6 +42,7 @@ _data = [Vector2(0.00110801, 0.856953), 0.0, 0.0, 0, 0, Vector2(1, 0.268463), 0.
 point_count = 2
 
 [node name="Enemy" type="Area2D" unique_id=18019006 groups=["enemies"]]
+process_mode = 1
 script = ExtResource("1_vi4bj")
 bullet_scene = ExtResource("2_tu6d5")
 

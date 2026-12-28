@@ -7,6 +7,7 @@
 size = Vector2(24, 4)
 
 [node name="Bullet" type="Area2D" unique_id=1589671158 groups=["projectiles"]]
+process_mode = 1
 script = ExtResource("1_3yytv")
 
 [node name="Sprite2d" type="Sprite2D" parent="." unique_id=1919313377]

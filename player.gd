@@ -24,12 +24,16 @@ var shield = 0: set = set_shield
 
 func _ready():
 	change_state(INIT)
-	screensize = get_viewport_rect().size
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_on_viewport_size_changed()
 	reset_pos = true
 	$GunCooldown.wait_time = fire_rate
 
+func _on_viewport_size_changed():
+	screensize = get_viewport().get_visible_rect().size
+
 func set_shield(value):
-	value = min(value, max_shield)
+	value = clampf(value, 0.0, max_shield)
 	shield = value
 	shield_changed.emit(shield / max_shield)
 	if shield <= 0:
@@ -38,11 +42,11 @@ func set_shield(value):
 			
 func set_lives(value):
 	lives = value
-	shield = max_shield
 	lives_changed.emit(lives)
 	if lives <= 0:
 		change_state(DEAD)
 	else:
+		shield = max_shield
 		change_state(INVULNERABLE)
 
 func reset():
@@ -75,7 +79,8 @@ func change_state(new_state):
 	
 func _process(delta):
 	get_input()
-	shield += shield_regen * delta
+	if state in [ALIVE, INVULNERABLE]:
+		shield += shield_regen * delta
 	
 func get_input():
 	thrust = Vector2.ZERO
@@ -94,8 +99,6 @@ func get_input():
 		shoot()
 		
 func shoot():
-	if state == INVULNERABLE:
-		return
 	can_shoot = false
 	$GunCooldown.start()
 	var b = bullet_scene.instantiate()

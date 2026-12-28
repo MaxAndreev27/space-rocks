@@ -17,6 +17,7 @@ font_size = 64
 script = ExtResource("1_klot2")
 
 [node name="Timer" type="Timer" parent="." unique_id=1045462698]
+process_mode = 1
 wait_time = 2.0
 one_shot = true
 
@@ -49,7 +50,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
-value = 0.5
+value = 0.0
 texture_over = ExtResource("4_0guwn")
 texture_progress = ExtResource("5_v8o5x")
 

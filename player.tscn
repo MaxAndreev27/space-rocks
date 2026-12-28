@@ -19,6 +19,7 @@ offsets = PackedFloat32Array(0, 0.697133)
 colors = PackedColorArray(1, 0.797848, 0.14919, 1, 0.863281, 0.131352, 0.0862415, 1)
 
 [node name="Player" type="RigidBody2D" unique_id=2074877228]
+process_mode = 1
 contact_monitor = true
 max_contacts_reported = 1
 linear_damp = 1.0

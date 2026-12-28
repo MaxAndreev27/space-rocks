@@ -12,7 +12,15 @@ var playing = false
 
 func _ready():
 	randomize()
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_on_viewport_size_changed()
+
+func _on_viewport_size_changed():
 	screensize = get_viewport().get_visible_rect().size
+	$Background.position = screensize / 2
+	var background_size = $Background.texture.get_size()
+	var scale_factor = maxf(screensize.x / background_size.x, screensize.y / background_size.y)
+	$Background.scale = Vector2.ONE * scale_factor
 
 func _input(event):
 	if event.is_action_pressed("pause"):
@@ -20,11 +28,11 @@ func _input(event):
 			return
 		get_tree().paused = not get_tree().paused
 		if get_tree().paused:
-			$HUD/Message.text = "Paused"
-			$HUD/Message.show()
+			$HUD/VBoxContainer/Message.text = "Paused"
+			$HUD/VBoxContainer/Message.show()
 		else:
-			$HUD/Message.text = ""
-			$HUD/Message.hide()
+			$HUD/VBoxContainer/Message.text = ""
+			$HUD/VBoxContainer/Message.hide()
 	
 	
 func spawn_rock(size, pos=null, vel=null):
@@ -45,8 +53,11 @@ func _on_rock_exploded(size, radius, pos, vel):
 	$HUD.update_score(score)
 	if size <= 1:
 		return
+	var split_direction = $Player.position.direction_to(pos)
+	if split_direction == Vector2.ZERO:
+		split_direction = Vector2.RIGHT.rotated(randf_range(0, TAU))
 	for offset in [-1, 1]:
-		var dir = $Player.position.direction_to(pos).orthogonal() * offset
+		var dir = split_direction.orthogonal() * offset
 		var newpos = pos + dir * radius
 		var newvel = dir * vel.length() * 1.1
 		spawn_rock(size - 1, newpos, newvel)
@@ -75,7 +86,7 @@ func new_level():
 		spawn_rock(3)
 
 func _process(delta):
-	if !playing:
+	if !playing or get_tree().paused:
 		return
 	if get_tree().get_nodes_in_group("rocks").size() == 0:
 		new_level()
