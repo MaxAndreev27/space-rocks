@@ -25,6 +25,7 @@ var shield = 0: set = set_shield
 func _ready():
 	change_state(INIT)
 	screensize = get_viewport_rect().size
+	reset_pos = true
 	$GunCooldown.wait_time = fire_rate
 
 func set_shield(value):
@@ -46,9 +47,10 @@ func set_lives(value):
 
 func reset():
 	reset_pos = true
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
 	$Sprite2d.show()
 	lives = 3
-	change_state(ALIVE)
 	shield = max_shield
 	
 func change_state(new_state):
